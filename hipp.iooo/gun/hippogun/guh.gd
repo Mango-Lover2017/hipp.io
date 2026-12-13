@@ -1,7 +1,8 @@
 extends Node2D
+@onready var bang_: AudioStreamPlayer = $"bang!"
 
 var bullet
-@export var cooldown: float=9
+@export var cooldown: float=2
 @export var shootgun_cooldown: float=.5
 @export var shotgun_window:float = 0.09
 @onready var marker_2d: Marker2D = $Marker2D
@@ -33,8 +34,10 @@ func shoot():
 		if fuckingOMN == true:
 			fuckingOMN = false
 			spawb_bublets()
+			bang_.play()
 			await get_tree().create_timer(1/cooldown).timeout
 			fuckingOMN = true
+			
 
 func shootgun():
 	if plsdontshoot == false:

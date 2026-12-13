@@ -7,14 +7,13 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 
-[node name="hippo" type="CharacterBody2D" unique_id=1789538445 node_paths=PackedStringArray("speedometer")]
+[node name="hippo" type="CharacterBody2D" unique_id=1789538445]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(0.40857175, 0.41634807)
 script = ExtResource("1_65cm3")
 accel = 2.0
 decel = 4.0
-speedometer = NodePath("")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2039576529]
 texture = ExtResource("2_r3j7n")

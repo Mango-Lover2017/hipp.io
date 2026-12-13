@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bwu03p66ubqox"]
 
 [ext_resource type="Script" uid="uid://bq18k3yycbec2" path="res://player/CameraZoom.gd" id="1_ddxfy"]
+[ext_resource type="PackedScene" uid="uid://tatpjxfovko6" path="res://globals/love.tscn" id="1_wxbae"]
+[ext_resource type="Script" uid="uid://dlw7f3ubkfqoq" path="res://time.gd" id="2_ukdkk"]
 [ext_resource type="Texture2D" uid="uid://p7x7nlygdac6" path="res://textur/Circle_-_black_simple.svg" id="3_8s4ge"]
 [ext_resource type="PackedScene" uid="uid://dctowd16bgrml" path="res://player/hippo.tscn" id="4_ukdkk"]
 [ext_resource type="Script" uid="uid://d20of4b5hbod0" path="res://monsta_spawna.gd" id="5_ukdkk"]
+[ext_resource type="Script" uid="uid://cms0roduwtxns" path="res://timer.gd" id="7_mnp6f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_755t2"]
 font_color = Color(1, 0, 1, 1)
@@ -13,21 +16,23 @@ font_color = Color(1, 0, 1, 1)
 [node name="what is a sence" type="Node2D" unique_id=1899117684]
 y_sort_enabled = true
 
-[node name="hippo" parent="." unique_id=898290697 instance=ExtResource("4_ukdkk")]
+[node name="CharacterBody2D2" parent="." unique_id=909178586 instance=ExtResource("1_wxbae")]
 
-[node name="Camera2D" type="Camera2D" parent="hippo" unique_id=793212669]
-scale = Vector2(2.44755, 2.4018362)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=793212669 node_paths=PackedStringArray("locked")]
+scale = Vector2(0.99829805, 0.9999998)
 script = ExtResource("1_ddxfy")
-speed = 11.0
+locked = NodePath("../hippo")
+speed = 5.0
 zoom_sensitivity = 0.05
 
-[node name="Control" type="Control" parent="hippo/Camera2D" unique_id=1129487342]
+[node name="Control" type="Control" parent="Camera2D" unique_id=1129487342]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="hippo/Camera2D/Control" unique_id=1103571721]
+[node name="Label" type="Label" parent="Camera2D/Control" unique_id=1103571721]
 z_index = 16
 y_sort_enabled = true
 layout_mode = 0
@@ -37,16 +42,23 @@ offset_right = -497.0
 offset_bottom = -254.0
 scale = Vector2(8.806666, 5.7369595)
 label_settings = SubResource("LabelSettings_755t2")
+script = ExtResource("2_ukdkk")
+metadata/_edit_use_anchors_ = true
+
+[node name="hippo" parent="." unique_id=898290697 instance=ExtResource("4_ukdkk")]
+position = Vector2(0, 298.99997)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
 z_index = -15
 y_sort_enabled = true
+scale = Vector2(1.479521, 1.479521)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=553260630]
 scale = Vector2(50, 50)
 shape = SubResource("CircleShape2D_755t2")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2028315322]
+position = Vector2(1, 0)
 scale = Vector2(2.25, 2.25)
 texture = ExtResource("3_8s4ge")
 
@@ -54,5 +66,8 @@ texture = ExtResource("3_8s4ge")
 script = ExtResource("5_ukdkk")
 
 [node name="Timer" type="Timer" parent="monsta spawna" unique_id=1928711896]
+script = ExtResource("7_mnp6f")
 
 [connection signal="area_exited" from="Area2D" to="Area2D" method="_on_area_exited"]
+[connection signal="timeout" from="monsta spawna/Timer" to="CharacterBody2D2" method="_on_timer_timeout"]
+[connection signal="timeout" from="monsta spawna/Timer" to="monsta spawna" method="_on_timer_timeout"]

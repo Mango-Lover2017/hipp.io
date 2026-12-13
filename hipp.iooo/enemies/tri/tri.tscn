@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c0br5kuv368rk"]
+
+[ext_resource type="Texture2D" uid="uid://0ycop1jnl7b2" path="res://textur/New Project.svg" id="1_kirer"]
+[ext_resource type="Script" uid="uid://ehbvk6xrxxqs" path="res://enemies/tri/tri.gd" id="1_o7tf3"]
+[ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="3_d6a8w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ottr"]
+
+[node name="CharacterBody2D2" type="CharacterBody2D" unique_id=909178586]
+scale = Vector2(0.21899198, 0.19890867)
+script = ExtResource("1_o7tf3")
+
+[node name="Area" type="Area2D" parent="." unique_id=2008869406 groups=["enemy"]]
+rotation = 1.5708269
+
+[node name="hitbos" type="CollisionPolygon2D" parent="Area" unique_id=1175362912 groups=["enemy"]]
+z_index = 1
+y_sort_enabled = true
+polygon = PackedVector2Array(90, 91, 1, -69, -92, 92)
+
+[node name="NewProject" type="Sprite2D" parent="." unique_id=892012154]
+y_sort_enabled = true
+rotation = 1.5708269
+scale = Vector2(0.705438, 0.7054381)
+texture = ExtResource("1_kirer")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1907697428]
+position = Vector2(3.8146973e-06, -70)
+rotation = 1.5708269
+scale = Vector2(-0.058971014, 0.85677564)
+texture = ExtResource("3_d6a8w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=500662423]
+position = Vector2(-31.96464, 0)
+scale = Vector2(14.007632, 16.413996)
+shape = SubResource("CircleShape2D_7ottr")
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]

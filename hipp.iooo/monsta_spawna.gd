@@ -9,9 +9,16 @@ var spawn_pos: Vector2
 @onready var spawns_allowed: Array
 @onready var spawns_queued: Array 
 var spawns_queue_index_counter: int = 0
+var wayve: int = 0
+var timer_on: bool = false
+
+
+@onready var monsta_spawna: Node2D = $"."
+@onready var timer: Timer = $Timer
 
 const tri = preload("uid://c0br5kuv368rk")
-
+const quad = preload("uid://dq4i4ym56ud6")
+const penta = preload("uid://bq5533uljr3eq")
 var OpCost: Dictionary[String,int] = {
 	"tri":1,
 	"quad":2,
@@ -30,11 +37,28 @@ var enemyindex: Dictionary[int,String] = {
 
 var GRRRIMANGRYindex: Dictionary[String,Variant] = {
 	"tri":tri,
-	"quad":null,
-	"penta":null,
+	"quad":quad,
+	"penta":penta,
 	"hexa":null,
 	"octa":null,
 }
+
+var wowimhelthyindex: Dictionary[String,Variant] = {
+	"tri":3,
+	"quad":9,
+	"penta":30,
+	"hexa":6,
+	"octa":8,
+}
+
+var wowimspeedyindex: Dictionary[String,Variant] = {
+	"tri":3,
+	"quad":1,
+	"penta":.2,
+	"hexa":6,
+	"octa":8,
+}
+
 
 func list_creation (triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octagon:bool,budget:int):
 	var spawns_given: Array = [triagon,quadagon,pentagon,hexagon,octagon]
@@ -51,10 +75,6 @@ func list_creation (triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octago
 			var eny_cost = OpCost[eny_add]
 			budget -= eny_cost
 			spawns_queued.append(str(eny_add))
-		print(spawns_given)
-		print(spawns_allowed)
-		print(spawns_queued)
-		print(budget)
 		list_creation_running = false
 
 
@@ -69,28 +89,62 @@ func spawing_position(spawm_distance:float):
 func spawb_enemy (type:Variant):
 	var enemy = type.instantiate()
 	enemy.global_position = spawn_pos
+	enemy.health = wowimhelthyindex[spawns_queued.get(spawns_queue_index_counter)]
+	enemy.accel = wowimspeedyindex[spawns_queued.get(spawns_queue_index_counter)]
 	get_tree().current_scene.add_child(enemy)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	timer_on = false
 
+func wave(triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octagon:bool,budget:int,distance:float):
+	list_creation(triagon,quadagon,pentagon,hexagon,octagon,budget)
+	for i in spawns_queued:
+		spawing_position(distance)
+		spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
+	spawns_allowed.clear()
+	spawns_queued.clear()
 
 func _enter_tree() -> void:
-	list_creation(1,0,0,0,0,10)
-	spawing_position(250)
-	spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if BlobalData.player_start == true:
-		Timer.new()
+		if timer_on == false:
+			timer_on = true
+			timer.start()
 	if Input.is_action_just_pressed("player_action_middel"):
 		for i in spawns_queued:
-			spawing_position(1500)
+			Timer.new()
+			spawing_position(500)
 			spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
 			var string_formated = "q in %s at i = %s"
 			var straign = string_formated % [spawns_queue_index_counter,int(spawns_queued.size())]
 			print(straign)
 			spawns_queue_index_counter += 1
 		spawns_queue_index_counter = 0
+		
+
+
+
+func _on_timer_timeout() -> void:
+	match wayve:
+		2:
+			wave(1,0,0,0,0,3,600)
+		5:
+			wave(1,0,0,0,0,6,1500)
+		8:
+			wave(false,1,0,0,0,10,700)
+		15:
+			pass
+		30:
+			pass
+		60:
+			pass
+		90:
+			pass
+		120:
+			pass
+	wayve += 1
+	print(wayve)

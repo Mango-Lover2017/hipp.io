@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dq4i4ym56ud6"]
+
+[ext_resource type="Script" uid="uid://ehbvk6xrxxqs" path="res://enemies/tri/tri.gd" id="1_se7y0"]
+[ext_resource type="Texture2D" uid="uid://15gy66g8woiw" path="res://enemies/quads/Screenshot 2026-12-13 at 4.57.49 PM.jpg" id="2_w0ncc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ottr"]
+
+[node name="CharacterBody2D2" type="CharacterBody2D" unique_id=909178586]
+scale = Vector2(0.51231253, 0.44299263)
+script = ExtResource("1_se7y0")
+
+[node name="Area" type="Area2D" parent="." unique_id=2008869406 groups=["enemy"]]
+position = Vector2(15.934042, 11.505154)
+rotation = 1.5708269
+
+[node name="hitbos" type="CollisionPolygon2D" parent="Area" unique_id=1175362912 groups=["enemy"]]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(49.772354, 33.708458)
+polygon = PackedVector2Array(-180.48827, -120.46562, 50.77365, -120.4727, 55.807365, 85.01413, -180.48198, 85.02135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=500662423]
+position = Vector2(-4.5663815, -5.0274324)
+scale = Vector2(14.007632, 16.413996)
+shape = SubResource("CircleShape2D_7ottr")
+
+[node name="Screenshot20261213At4_57_49Pm" type="Sprite2D" parent="." unique_id=1919607140]
+position = Vector2(-2.3314662, -3.5771441)
+scale = Vector2(0.333426, 0.40794858)
+texture = ExtResource("2_w0ncc")
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]

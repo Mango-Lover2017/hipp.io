@@ -33,3 +33,8 @@ func fuckyou() -> void:
 	if velocity != killspeed_vect: 
 		if Blobalfuncs.vector_range_checkf(velocity, killspeed_vect, kill_speed_range) == true:
 			queue_free()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("enemy"):
+		queue_free()

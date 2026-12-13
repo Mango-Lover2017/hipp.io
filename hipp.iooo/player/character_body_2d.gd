@@ -30,6 +30,7 @@ func _on_area_2d_area_entered(area: Area2D):
 	if area.is_in_group("enemy"):
 		get_tree().reload_current_scene()
 		print(get_tree())
+		BlobalData.player_start = false
 
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
