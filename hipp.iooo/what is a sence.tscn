@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://dctowd16bgrml" path="res://player/hippo.tscn" id="4_ukdkk"]
 [ext_resource type="Script" uid="uid://d20of4b5hbod0" path="res://monsta_spawna.gd" id="5_ukdkk"]
 [ext_resource type="Script" uid="uid://cms0roduwtxns" path="res://timer.gd" id="7_mnp6f"]
+[ext_resource type="Texture2D" uid="uid://ba1picnk1lcxl" path="res://textur/New Project (2).png" id="8_xgn0j"]
+[ext_resource type="Texture2D" uid="uid://c3m4nuita4yjk" path="res://textur/New Project (3).png" id="9_gbpbn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_755t2"]
 font_color = Color(1, 0, 1, 1)
@@ -48,7 +50,7 @@ metadata/_edit_use_anchors_ = true
 [node name="hippo" parent="." unique_id=898290697 instance=ExtResource("4_ukdkk")]
 position = Vector2(0, 298.99997)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1166801625]
+[node name="Area2D" type="Area2D" parent="." unique_id=1166801625 groups=["floor"]]
 z_index = -15
 y_sort_enabled = true
 scale = Vector2(1.479521, 1.479521)
@@ -67,6 +69,18 @@ script = ExtResource("5_ukdkk")
 
 [node name="Timer" type="Timer" parent="monsta spawna" unique_id=1928711896]
 script = ExtResource("7_mnp6f")
+
+[node name="NewProject(2)" type="Sprite2D" parent="." unique_id=415451915]
+z_index = -46
+y_sort_enabled = true
+position = Vector2(-9, -6)
+scale = Vector2(2.4475205, 0.9871105)
+texture = ExtResource("8_xgn0j")
+
+[node name="NewProject(3)" type="Sprite2D" parent="." unique_id=808961876]
+position = Vector2(-91.00003, 437)
+scale = Vector2(0.16741452, 0.1868593)
+texture = ExtResource("9_gbpbn")
 
 [connection signal="area_exited" from="Area2D" to="Area2D" method="_on_area_exited"]
 [connection signal="timeout" from="monsta spawna/Timer" to="CharacterBody2D2" method="_on_timer_timeout"]

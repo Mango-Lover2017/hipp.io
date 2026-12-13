@@ -14,6 +14,7 @@ var shot_destination: Vector2
 var chase_vector: Vector2
 var chase_dir: Vector2
 var launch_vel
+@onready var yeowch: AudioStreamPlayer = $ouach
 
 func _process(_delta: float) -> void:
 	look_at(hippo.global_position)
@@ -38,6 +39,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("bullets"):
+		yeowch.play()
 		health -= 1
 		print("health is %s" % health)
 

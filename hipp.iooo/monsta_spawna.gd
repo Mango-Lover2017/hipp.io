@@ -19,11 +19,13 @@ var timer_on: bool = false
 const tri = preload("uid://c0br5kuv368rk")
 const quad = preload("uid://dq4i4ym56ud6")
 const penta = preload("uid://bq5533uljr3eq")
+const hexa = preload("uid://bc88m513hu367")
+const octa = preload("uid://ca84ljq8tymv0")
 var OpCost: Dictionary[String,int] = {
 	"tri":1,
-	"quad":2,
-	"penta":3,
-	"hexa":5,
+	"quad":6,
+	"penta":25,
+	"hexa":15,
 	"octa":6
 }
 
@@ -39,8 +41,8 @@ var GRRRIMANGRYindex: Dictionary[String,Variant] = {
 	"tri":tri,
 	"quad":quad,
 	"penta":penta,
-	"hexa":null,
-	"octa":null,
+	"hexa":hexa,
+	"octa":octa,
 }
 
 var wowimhelthyindex: Dictionary[String,Variant] = {
@@ -48,15 +50,15 @@ var wowimhelthyindex: Dictionary[String,Variant] = {
 	"quad":9,
 	"penta":30,
 	"hexa":6,
-	"octa":8,
+	"octa":100,
 }
 
 var wowimspeedyindex: Dictionary[String,Variant] = {
 	"tri":3,
 	"quad":1,
 	"penta":.2,
-	"hexa":6,
-	"octa":8,
+	"hexa":1.5,
+	"octa":0.05,
 }
 
 
@@ -75,6 +77,8 @@ func list_creation (triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octago
 			var eny_cost = OpCost[eny_add]
 			budget -= eny_cost
 			spawns_queued.append(str(eny_add))
+		print(spawns_queued)
+		print(spawns_allowed)
 		list_creation_running = false
 
 
@@ -102,6 +106,8 @@ func wave(triagon:bool,quadagon:bool,pentagon:bool,hexagon:bool,octagon:bool,bud
 	for i in spawns_queued:
 		spawing_position(distance)
 		spawb_enemy(GRRRIMANGRYindex[spawns_queued.get(spawns_queue_index_counter)])
+		spawns_queue_index_counter += 1
+	spawns_queue_index_counter = 0
 	spawns_allowed.clear()
 	spawns_queued.clear()
 
@@ -135,16 +141,30 @@ func _on_timer_timeout() -> void:
 		5:
 			wave(1,0,0,0,0,6,1500)
 		8:
-			wave(false,1,0,0,0,10,700)
-		15:
-			pass
-		30:
-			pass
-		60:
-			pass
-		90:
-			pass
+			wave(0,1,0,0,0,10,700)
+		17:
+			wave(1,1,0,0,0,20,1250)
+		31:
+			wave(1,1,0,0,0,50,1250)
+		45:
+			wave(0,0,1,0,0,0,800)
+		50:
+			wave(1,1,0,0,0,75,1250)
+		55:
+			wave(0,0,1,0,0,50,1250)
+		65:
+			wave(0,0,0,1,0,60,1250)
+		70:
+			wave(1,1,1,0,0,150,1250)
+		75:
+			wave(1,0,0,0,0,10,1500)
+		80:
+			wave(1,0,0,0,0,16,1500)
+		81:
+			wave(0,1,0,1,0,50,1500)
+		100:
+			wave(0,0,0,0,1,0,1000)
 		120:
-			pass
+			wave(1,1,1,1,1,300,1000)
 	wayve += 1
 	print(wayve)

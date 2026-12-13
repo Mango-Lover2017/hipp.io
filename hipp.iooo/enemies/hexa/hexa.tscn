@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bc88m513hu367"]
+
+[ext_resource type="Script" uid="uid://ehbvk6xrxxqs" path="res://enemies/tri/tri.gd" id="1_1tg4f"]
+[ext_resource type="AudioStream" uid="uid://qbrnbxtaeevi" path="res://enemies/sound (6).wav" id="2_hxun2"]
+[ext_resource type="Texture2D" uid="uid://do7ag2r3in0ku" path="res://enemies/hexa/New Project (2).svg" id="3_pb33u"]
+
+[node name="CharacterBody2D2" type="CharacterBody2D" unique_id=909178586]
+scale = Vector2(0.21899198, 0.19890867)
+script = ExtResource("1_1tg4f")
+
+[node name="Area" type="Area2D" parent="." unique_id=2008869406 groups=["enemy"]]
+rotation = 1.5708269
+scale = Vector2(0.47514808, 0.47514808)
+
+[node name="hitbos" type="CollisionPolygon2D" parent="Area" unique_id=1175362912 groups=["enemy"]]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(-0.5016407, 136.79155)
+scale = Vector2(1.5049219, 3.5997777)
+polygon = PackedVector2Array(-294.9593, -37.996227, -154.35078, -134.10826, 126.880295, -134.11185, 260.47208, -38.003323, 126.894936, 66.117805, -140.2746, 66.121216)
+
+[node name="ouach" type="AudioStreamPlayer" parent="." unique_id=83637805]
+stream = ExtResource("2_hxun2")
+volume_db = -2.702
+
+[node name="NewProject(2)" type="Sprite2D" parent="." unique_id=524936081]
+position = Vector2(-4.566377, -10.054867)
+scale = Vector2(-3.9565747, -3.9565747)
+texture = ExtResource("3_pb33u")
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]

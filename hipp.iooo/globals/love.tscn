@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://h61p48b2ei60" path="res://globals/KILL!!.gd" id="1_qnp6r"]
 [ext_resource type="Texture2D" uid="uid://bdpp2x0vt3w04" path="res://enemies/penta/Screenshot 2026-12-13 at 5.28.32 PM.png" id="2_6cj2h"]
+[ext_resource type="AudioStream" uid="uid://qbrnbxtaeevi" path="res://enemies/sound (6).wav" id="3_cdqlg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ottr"]
 
@@ -29,5 +30,9 @@ position = Vector2(-1.9073486e-06, 0)
 rotation = 1.5774258
 scale = Vector2(1.1639571, 1.7145451)
 texture = ExtResource("2_6cj2h")
+
+[node name="ouach" type="AudioStreamPlayer" parent="." unique_id=647685159]
+stream = ExtResource("3_cdqlg")
+volume_db = -2.702
 
 [connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]

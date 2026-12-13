@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://0ycop1jnl7b2" path="res://textur/New Project.svg" id="1_kirer"]
 [ext_resource type="Script" uid="uid://ehbvk6xrxxqs" path="res://enemies/tri/tri.gd" id="1_o7tf3"]
 [ext_resource type="Texture2D" uid="uid://e3v2feq53emr" path="res://textur/icon.svg" id="3_d6a8w"]
+[ext_resource type="AudioStream" uid="uid://qbrnbxtaeevi" path="res://enemies/sound (6).wav" id="4_gjjwm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ottr"]
 
@@ -34,5 +35,9 @@ texture = ExtResource("3_d6a8w")
 position = Vector2(-31.96464, 0)
 scale = Vector2(14.007632, 16.413996)
 shape = SubResource("CircleShape2D_7ottr")
+
+[node name="ouach" type="AudioStreamPlayer" parent="." unique_id=953009806]
+stream = ExtResource("4_gjjwm")
+volume_db = -2.702
 
 [connection signal="area_entered" from="Area" to="." method="_on_area_area_entered"]
